@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SECONDARY SCHOOL - S3 ICT LMS</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; color: #1e293b; }
+header { background: #1e3a8a; color: white; padding: 20px; text-align: center; }
+.card { max-width: 450px; margin: 40px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+input, select { width: 100%; padding: 10px; margin: 8px 0 15px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+.btn { background: #16a34a; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
+.btn-blue { background: #0284c7; margin-top: 10px; }
+.btn-red { background: #dc2626; width: auto; padding: 8px 15px; font-size: 14px; }
+.btn-pdf { background: #d97706; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; margin-bottom: 10px; }
+#dash, #teacher { display: none; max-width: 1000px; margin: 20px auto; padding: 15px; }
+.bar { background: white; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: bold; }
+.grid { display: grid; grid-template-columns: 240px 1fr; gap: 15px; }
+.box { background: white; padding: 20px; border-radius: 8px; }
+.ubtn { display: block; width: 100%; text-align: left; padding: 10px; margin-bottom: 8px; border: none; background: #e2e8f0; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.active { background: #1e3a8a; color: white; }
+.lesson { border: 1px solid #e2e8f0; padding: 12px; border-radius: 6px; margin: 12px 0; }
+.qbox { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+th { background: #1e3a8a; color: white; }
+</style>
+</head>
+<body>
+<header>
+<h1>ICT- DIGITAL LEARNING PLATFORM (LMS)</h1>
+<p>Subject: ICT | Class: S3 ALL | Teacher: KAMPAYANA</p>
+</header>
+<div id="login" class="card">
+<h2 style="text-align:center;color:#1e3a8a">Student Portal Login</h2>
+<label><b>Student Full Name:</b></label>
+<input type="text" id="sname" placeholder="e.g. KAMI ERIC">
+<label><b>Select Class Stream:</b></label>
+<select id="sstream"><option>S3 A</option><option>S3 B</option><option>S3 C</option><option>S3 ALL</option></select>
+<button class="btn" onclick="startApp()">Access Course Materials</button>
+<button class="btn btn-blue" onclick="showTeacher()">Teacher KAMPAYANA Portal (View Marks)</button>
+</div>
+<div id="dash">
+<div class="bar">
+<span id="sinfo"></span>
+<span>Completed: <b id="done">0</b>/6 <button class="btn btn-red" onclick="goHome()">Logout</button></span>
+</div>
+<div class="grid">
+<div class="box"><h3 style="color:#1e3a8a;margin-top:0">S3 ICT Units</h3><div id="menu"></div></div>
+<div class="box" id="main"></div>
+</div>
+</div>
+<div id="teacher">
+<div class="bar">
+<span style="color:#1e3a8a">Teacher KAMPAYANA - Student Marks</span>
+<div>
+<button class="btn" style="width:auto;padding:8px 15px;font-size:14px" onclick="downloadExcel()">Download Excel (.CSV)</button>
+<button class="btn btn-red" onclick="goHome()">Back to Login</button>
+</div>
+</div>
+<div class="box">
+<table><thead><tr><th>No</th><th>Name</th><th>Stream</th><th>Unit</th><th>Score</th><th>%</th><th>Date</th></tr></thead><tbody id="trows"></tbody></table>
+</div>
+</div>
+<script src="notes.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
